@@ -1,0 +1,25 @@
+# 运行时生成 / 本地环境（gitignore 不支持行内注释，注释单独成行）
+# 含真实环境配置，仓库只保留 config.example.json
+config.json
+state.json
+monitor.log*
+crash.txt
+
+# 页面快照等调试产物
+debug/
+
+# Edge 登录态（含 Cookie，严禁入库）
+edge-profile/
+edge-profile-fresh/
+
+# 本地资源与打包产物
+sounds/
+dist/
+build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/

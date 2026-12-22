@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>新版布局模拟 - 改版后</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  /* 改版后：不再使用 .el-button 类名，按钮变成 div + 自定义 class */
+  .btn { border: 1px solid #ccc; padding: 6px 14px; border-radius: 3px; cursor: pointer; background: #fff; display: inline-block; margin-right: 8px; }
+  .btn-primary { background: #1677ff; color: #fff; }
+  .btn-success { background: #52c41a; color: #fff; }
+  .dc-table { margin-top: 12px; }
+  .dc-table table { border-collapse: collapse; }
+  td { border: 1px solid #eee; padding: 6px 10px; }
+  .page-bar { margin-top: 12px; font-size: 13px; }
+  .page-next { border: 1px solid #ccc; padding: 4px 10px; cursor: pointer; display: inline-block; }
+  .size-item { padding: 4px 12px; cursor: pointer; border: 1px solid #eee; display: none; }
+</style>
+</head>
+<body>
+<div>
+  <div class="btn btn-primary">新建工单</div>
+  <div class="btn btn-success" id="refreshBtn" role="button" onclick="window._refreshClicks=(window._refreshClicks||0)+1; this.classList.add('is-active'); refreshData()">自动刷新</div>
+  <div class="btn">导出</div>
+</div>
+<!-- 改版后：没有 .el-table / .ant-table 类名 -->
+<div class="dc-table">
+  <table>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+<div class="page-bar">
+  <span id="total">共 130 条数据</span>
+  <span class="page-next" id="next" onclick="nextPage()">下一页 ></span>
+  <span id="sizeLabel" onclick="showSizes()">10条/页 ▾</span>
+</div>
+<div id="dropdown">
+  <div class="size-item" id="s10" onclick="setSize(10)">10条/页</div>
+  <div class="size-item" id="s100" onclick="setSize(100)">100条/页</div>
+</div>
+<script>
+let pageSize = 10, page = 1;
+function genRows() {
+  const rows = [];
+  for (let i = 1; i <= 130; i++) {
+    const d = new Date();
+    rows.push(`工单#${i} | 数据库告警 | ${d.toLocaleTimeString()} | 负责人${(i % 3) + 1}`);
+  }
+  return rows;
+}
+function render() {
+  const all = genRows();
+  const start = (page - 1) * pageSize;
+  const pageRows = all.slice(start, start + pageSize);
+  document.getElementById('tbody').innerHTML =
+    pageRows.map(r => `<tr><td>${r}</td></tr>`).join('');
+  document.getElementById('total').innerText = `共 ${all.length} 条数据`;
+}
+function refreshData() { render(); }
+function nextPage() { if (page * pageSize < 130) { page++; render(); } }
+function showSizes() {
+  document.getElementById('s10').style.display = 'block';
+  document.getElementById('s100').style.display = 'block';
+}
+function setSize(n) {
+  window._sizeClicks = (window._sizeClicks || 0) + 1;
+  pageSize = n; page = 1;
+  document.getElementById('s10').style.display = 'none';
+  document.getElementById('s100').style.display = 'none';
+  document.getElementById('sizeLabel').innerText = `${n}条/页 ▾`;
+  render();
+}
+render();
+</script>
+</body>
+</html>

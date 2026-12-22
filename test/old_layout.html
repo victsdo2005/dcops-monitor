@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>旧版布局模拟 - Element-UI</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  .el-button { border: 1px solid #ccc; padding: 6px 14px; border-radius: 3px; cursor: pointer; background: #fff; display: inline-block; margin-right: 8px; }
+  .el-button--success { background: #67c23a; color: #fff; border-color: #67c23a; }
+  table { border-collapse: collapse; margin-top: 12px; }
+  td { border: 1px solid #eee; padding: 6px 10px; }
+  .el-pagination { margin-top: 12px; }
+  .el-pagination .btn-next { border: 1px solid #ccc; padding: 4px 10px; cursor: pointer; display: inline-block; }
+  .el-select-dropdown__item { padding: 4px 12px; cursor: pointer; border: 1px solid #eee; }
+</style>
+</head>
+<body>
+<div>
+  <span class="el-button el-button--primary el-button--mini"><i class="el-icon-search"></i><span>点击查询</span></span>
+  <span class="el-button el-button--default el-button--mini" role="button" onclick="window._refreshClicks=(window._refreshClicks||0)+1; this.className='el-button el-button--primary el-button--mini'; refreshData()"><i class="el-icon-refresh"></i><span> 自动刷新 </span></span>
+  <span class="el-button el-button--default el-button--mini">一键清空</span>
+  <span class="el-button el-button--default el-button--mini">导出全部</span>
+</div>
+<div class="el-table">
+  <div class="el-table__body-wrapper">
+    <table>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+<div class="el-pagination">
+  <span class="el-pagination__total" id="total">共 130 条</span>
+  <span class="el-pagination__sizes">
+    <span class="el-select">
+      <span class="el-input">
+        <!-- 镜像真实 Element-UI 结构：文案在 input.value 里，innerText 恒为空 -->
+        <input type="text" readonly="readonly" value="10条/页" class="el-input__inner" onclick="showSizes()">
+      </span>
+    </span>
+  </span>
+  <span class="btn-next" id="next" onclick="nextPage()">下一页 ></span>
+  <span id="pager" class="el-pager"></span>
+</div>
+<div id="dropdown" style="display:none">
+  <div class="el-select-dropdown__item" data-size="10" onclick="setSize(10)"><span>10条/页</span></div>
+  <div class="el-select-dropdown__item" data-size="20" onclick="setSize(20)"><span>20条/页</span></div>
+  <div class="el-select-dropdown__item" data-size="50" onclick="setSize(50)"><span>50条/页</span></div>
+  <div class="el-select-dropdown__item" data-size="100" onclick="setSize(100)"><span>100条/页</span></div>
+</div>
+<script>
+let pageSize = 10, page = 1;
+function markSelected(n) {
+  document.querySelectorAll('.el-select-dropdown__item').forEach(li => {
+    li.classList.toggle('selected', li.dataset.size == n);
+  });
+  const inp = document.querySelector('.el-input__inner');
+  if (inp) inp.value = `${n}条/页`;
+}
+function genRows() {
+  // 模拟 130 条待办，第 1 条为当前页第一条（每次刷新时间戳变化）
+  const rows = [];
+  for (let i = 1; i <= 130; i++) {
+    const d = new Date();
+    rows.push(`工单#${i} | 应用服务异常 | ${d.toLocaleTimeString()} | 处理人${(i % 5) + 1}`);
+  }
+  return rows;
+}
+function render() {
+  const all = genRows();
+  const start = (page - 1) * pageSize;
+  const pageRows = all.slice(start, start + pageSize);
+  document.getElementById('tbody').innerHTML =
+    pageRows.map(r => `<tr><td>${r}</td></tr>`).join('');
+  document.getElementById('total').innerText = `共 ${all.length} 条`;
+}
+function setSize(n) {
+  window._sizeClicks = (window._sizeClicks || 0) + 1;
+  pageSize = n; page = 1;
+  document.getElementById('dropdown').style.display = 'none';
+  markSelected(n);
+  render();
+}
+function refreshData() { render(); }
+function nextPage() { if (page * pageSize < 130) { page++; render(); } }
+function showSizes() { document.getElementById('dropdown').style.display = 'block'; }
+markSelected(10);
+render();
+</script>
+</body>
+</html>

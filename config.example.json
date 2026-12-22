@@ -1,0 +1,31 @@
+{
+  "url": "https://dcops.example.com/operateManage/business/agency",
+  "poll_interval_seconds": 30,
+  "alarm_cooldown_seconds": 60,
+  "page_load_timeout_seconds": 60,
+  "new_ticket_sound": "sounds/new_ticket.mp3",
+  "new_ticket2_sound": "sounds/new_ticket2.mp3",
+  "confirm_ticket_sound": "sounds/confirm_ticket.mp3",
+  "alarm_sound": "sounds/alarm.wav",
+  "second_alarm_sound": "sounds/second_alarm.mp3",
+  "third_alarm_sound": "sounds/third_alarm.mp3",
+  "row_selector": "",
+  "auto_refresh_text": "自动刷新",
+  "auto_click_refresh": true,
+  "page_size": 100,
+  "login_url_keywords": [
+    "login",
+    "passport",
+    "oauth",
+    "sso",
+    "auth",
+    "ioa"
+  ],
+  "ignore_row_keywords": [
+    "暂无数据",
+    "无数据",
+    "No Data"
+  ],
+  "headless": false,
+  "minimize_window": true
+}

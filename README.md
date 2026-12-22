@@ -42,16 +42,17 @@
 
 ## 快速开始
 
-### 运行打包版
+### 运行打包版（Releases 下载）
 
-```bat
-DCOPSMonitor.exe
-```
+仓库不直接存放 exe，打包版从 [Releases](../../releases) 页面下载：
+下载 `DCOPSMonitorV6.zip`，解压到任意目录（保持 exe 与 `_internal` 在一起），
+双击运行 `DCOPSMonitor\DCOPSMonitor.exe`：
 
-第一次运行：
 1. 弹出 Edge 窗口打开待办页面，请在窗口中完成登录
 2. 登录成功后窗口自动最小化到任务栏，转入后台监控
 3. 之后每次启动直接复用登录态，无需重复登录
+
+> 打包版也可以自己构建：见下方「打包」章节（`python build.py`）。
 
 ### 源码运行
 
